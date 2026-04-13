@@ -1,0 +1,186 @@
+  1. Jenkins Experiment (CI Build & Run Java Program)
+  Aim
+
+To build and execute a Java application using Jenkins in a CI environment.
+
+  Step-by-Step Procedure
+Step 1: Create Java Project in Eclipse
+Open Eclipse
+File → New → Java Project
+Create class Main.java inside src/com/pcm/
+package com.pcm;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Java program executed using Jenkins CI");
+    }
+}
+Step 2: Push Code to GitHub
+Initialize Git repository
+Add files → Commit → Push to GitHub
+Step 3: Open Jenkins Dashboard
+Open browser → http://localhost:8080
+Login to Jenkins
+Step 4: Create Freestyle Job
+Click New Item
+Enter job name → Select Freestyle Project
+Click OK
+Step 5: Configure Git
+Go to Source Code Management
+Select Git
+Enter GitHub repository URL
+Step 6: Enable Poll SCM
+Tick Poll SCM
+Schedule: H/2 * * * * (checks every 2 mins)
+Step 7: Add Build Steps
+Select Execute Shell
+Add:
+cd $WORKSPACE
+mkdir -p bin
+javac -d bin $(find src -name "*.java")
+java -cp bin com.pcm.Main
+Step 8: Build Project
+Click Build Now
+Output
+Java program executed using Jenkins CI
+ Result
+
+Java application is successfully built and executed using Jenkins CI.
+
+  2. Maven + JUnit Experiment
+  Aim
+
+To create a Maven project and test using JUnit.
+
+  Step-by-Step Procedure
+Step 1: Open Eclipse
+Step 2: Create Maven Project
+File → New → Maven Project
+Select: maven-archetype-quickstart
+Enter:
+Group Id: com.bank
+Artifact Id: BankingMavenJUnit
+Step 3: Observe Structure
+src/main/java
+src/test/java
+pom.xml
+Step 4: Add Dependencies in pom.xml
+<dependency>
+  <groupId>org.junit.jupiter</groupId>
+  <artifactId>junit-jupiter</artifactId>
+  <version>5.10.0</version>
+  <scope>test</scope>
+</dependency>
+Step 5: Create Application Class
+package com.bank;
+
+public class BankService {
+    public boolean transfer(double balance, double amount) {
+        return balance >= amount && amount > 0;
+    }
+}
+Step 6: Create Test Class
+@Test
+public void validTransferTest() {
+    assertTrue(service.transfer(1000, 500));
+}
+
+@Test
+public void invalidTransferTest() {
+    assertFalse(service.transfer(200, 500));
+}
+Step 7: Run Maven Test
+Right-click project → Run As → Maven test
+Output
+Tests run: 2, Failures: 0
+BUILD SUCCESS
+✅ Result
+
+Maven successfully manages dependencies and runs JUnit tests.
+
+✅ 3. Bugzilla + STS Experiment
+🎯 Aim
+
+To develop a Spring Boot app and track bugs using Bugzilla and Spring Tool Suite
+
+🧪 Step-by-Step Procedure
+Step 1: Install STS
+Open Eclipse → Help → Eclipse Marketplace
+Search: Spring Tools 4 → Install → Restart
+Step 2: Create Spring Boot Project
+File → New → Spring Starter Project
+Name: demo6
+Select: Spring Web → Finish
+Step 3: Create Controller
+@RestController
+public class HomeController {
+    @GetMapping("/")
+    public String home() {
+        return "Application Running Successfully";
+    }
+}
+Step 4: Run Application
+Right-click → Run As → Spring Boot App
+Step 5: Verify Output
+Open browser → http://localhost:8080
+Output:
+Application Running Successfully
+Step 6: Open Bugzilla
+Go to: https://bugzilla.mozilla.org
+Step 7: Create Account
+Sign up → Login
+Step 8: File a Bug
+Click File a Bug
+Enter:
+Summary: Home page not loading
+Description
+Steps to reproduce
+Expected vs Actual result
+Step 9: Submit Bug
+Bug ID generated (e.g., Bug #101)
+  Result
+
+Application developed in STS and bugs tracked using Bugzilla.
+
+ 4. Kubernetes Experiment
+  Aim
+
+To deploy, scale, and manage containers using Kubernetes
+
+🧪 Step-by-Step Procedure
+Step 1: Open KillerCoda
+Go to: https://killercoda.com/playgrounds
+Start Kubernetes scenario
+Step 2: Check Cluster
+kubectl get nodes
+Step 3: Create Deployment
+kubectl create deployment webapp --image=nginx
+Step 4: Check Pods
+kubectl get pods
+Step 5: Scale Deployment
+kubectl scale deployment webapp --replicas=3
+Step 6: Expose Service
+kubectl expose deployment webapp --type=NodePort --port=80
+Step 7: Create YAML File
+nano limited.yaml
+
+Paste:
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: limited-pod
+spec:
+  containers:
+  - name: nginx
+    image: nginx
+    resources:
+      limits:
+        cpu: "500m"
+        memory: "128Mi"
+Step 8: Apply YAML
+kubectl apply -f limited.yaml
+Step 9: Verify
+kubectl describe pod limited-pod
+Final Command
+kubectl get all
